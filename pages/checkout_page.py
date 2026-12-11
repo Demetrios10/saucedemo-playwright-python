@@ -1,7 +1,8 @@
 """Informações, resumo e confirmação do pedido de demonstração."""
 
 from pages.base_page import BasePage
-from pages.product_component import ProductComponent, money
+from pages.product_list_page import ProductListPage
+from support.money import money
 
 
 class CheckoutInformationPage(BasePage):
@@ -25,17 +26,12 @@ class CheckoutInformationPage(BasePage):
         return CartPage(self.page)
 
 
-class CheckoutOverviewPage(BasePage):
+class CheckoutOverviewPage(ProductListPage):
     def __init__(self, page):
         super().__init__(page)
-        self.items = page.get_by_test_id("inventory-item")
-        self.names = page.get_by_test_id("inventory-item-name")
         self.subtotal = page.get_by_test_id("subtotal-label")
         self.tax = page.get_by_test_id("tax-label")
         self.total = page.get_by_test_id("total-label")
-
-    def product(self, name):
-        return ProductComponent(self.page, name)
 
     def amounts(self):
         return tuple(
