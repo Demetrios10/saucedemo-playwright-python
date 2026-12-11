@@ -10,6 +10,13 @@ from data.products import CUSTOMER, PRODUCTS
 pytestmark = pytest.mark.checkout
 
 
+def _assert_selected_products(page, selected, prices):
+    expect(page.items).to_have_count(len(selected))
+    expect(page.names).to_have_text(list(selected))
+    for name in selected:
+        assert page.product(name).price_value() == prices[name], name
+
+
 @pytest.mark.parametrize("quantity", [1, 2, 3, 4, 5], ids=lambda n: f"{n}-produtos")
 def test_finalizar_compra(inventory, quantity, evidence_step):
     selected = PRODUCTS[:quantity]
@@ -18,20 +25,15 @@ def test_finalizar_compra(inventory, quantity, evidence_step):
     expect(inventory.cart_badge).to_have_text(str(quantity))
 
     cart = inventory.open_cart()
-    expect(cart.items).to_have_count(quantity)
-    expect(cart.names).to_have_text(list(selected))
+    _assert_selected_products(cart, selected, prices)
     for name in selected:
         expect(cart.product(name).quantity).to_have_text("1")
-        assert cart.product(name).price_value() == prices[name]
     evidence_step("01-carrinho")
 
     information = cart.checkout()
     overview = information.continue_with(**CUSTOMER)
     expect(overview.title).to_have_text("Checkout: Overview")
-    expect(overview.items).to_have_count(quantity)
-    expect(overview.names).to_have_text(list(selected))
-    for name in selected:
-        assert overview.product(name).price_value() == prices[name]
+    _assert_selected_products(overview, selected, prices)
     subtotal, tax, total = overview.amounts()
     assert subtotal == sum(prices.values(), Decimal("0.00"))
     assert tax >= Decimal("0.00")

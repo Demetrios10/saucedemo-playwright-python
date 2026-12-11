@@ -4,7 +4,7 @@ from decimal import Decimal, InvalidOperation
 
 import pytest
 
-from pages.product_component import money
+from support.money import money
 
 
 @pytest.mark.parametrize(
@@ -22,7 +22,9 @@ def test_money_normaliza_centavos(raw, expected):
     assert money(raw) == expected
 
 
-@pytest.mark.parametrize("raw", ["$invalid", "$", "Total: $NaN?"])
+@pytest.mark.parametrize(
+    "raw", ["$invalid", "$", "Total: $NaN?", "$NaN", "$Infinity", "$-Infinity"]
+)
 def test_money_rejeita_valores_invalidos(raw):
     with pytest.raises(InvalidOperation):
         money(raw)
