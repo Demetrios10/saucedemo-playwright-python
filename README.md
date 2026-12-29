@@ -79,3 +79,5 @@ O site é externo e pode mudar ou ficar indisponível. O subtotal é comparado a
 ## Revisão e manutenção
 
 [Revisão de 16/11/2026](evidencias/REVISAO-2026-11-16.md): resultados, mudanças e pendências. Os resultados históricos são preservados; o estado de cada nova execução pode ser consultado na aba **Actions**.
+
+[Guia de manutenção e qualidade](docs/GUIA-MANUTENCAO.md) — arquitetura, comandos de verificação e checklist de revisão.
